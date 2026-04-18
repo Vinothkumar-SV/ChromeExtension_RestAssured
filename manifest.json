@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "QA Automation Suite",
+  "version": "1.0.0",
+  "description": "Complete QA Automation Suite: Generate Test Cases, Convert to Selenium/Playwright, and Create REST Assured Tests",
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "downloads",
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "devtools_page": "devtools.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "QA Automation Suite"
+  },
+  "content_security_policy": {
+    "script-src": ["'self'"],
+    "default-src": ["'self'"]
+  }
+}

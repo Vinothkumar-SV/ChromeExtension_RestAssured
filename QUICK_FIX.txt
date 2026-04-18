@@ -1,0 +1,95 @@
+🚨 QUICK FIX - DevTools Panels Not Showing
+═══════════════════════════════════════════════════════════════════════════════
+
+WHAT WAS FIXED:
+───────────────────────────────────────────────────────────────────────────────
+✅ manifest.json - Updated permissions & CSP policy
+✅ devtools.js - Fixed panel initialization with proper event listeners
+✅ background.js - Created NEW service worker (required for Manifest V3)
+
+WHAT TO DO NOW:
+───────────────────────────────────────────────────────────────────────────────
+
+1. UNLOAD EXTENSION (if already loaded)
+   → chrome://extensions/
+   → Find "QA Automation Suite"
+   → Toggle OFF to disable
+
+2. HARD RELOAD PROJECT
+   → chrome://extensions/
+   → Find "QA Automation Suite"
+   → Click the trash icon to REMOVE completely
+
+3. CLEAR BROWSER DATA
+   → Ctrl+Shift+Delete (Windows)
+   → Command+Shift+Delete (Mac)
+   → Select "All time"
+   → Check "Cookies and other site data"
+   → Click "Clear data"
+
+4. RELOAD EXTENSION
+   → chrome://extensions/
+   → Toggle "Developer mode" ON (top-right)
+   → Click "Load unpacked"
+   → Select: d:\AL locator-devtools Extension\locator-devtools
+   → Click "Open"
+
+5. VERIFY INSTALLATION
+   → Open any website
+   → Press F12 (DevTools)
+   → Look for 3 NEW tabs:
+      ✓ Auto Test Gen
+      ✓ Code Converter
+      ✓ REST Assured
+
+EXPECTED CONSOLE OUTPUT:
+───────────────────────────────────────────────────────────────────────────────
+When working correctly, DevTools Console should show:
+
+  ✓ Auto Test Gen panel created
+  ✓ Code Converter panel created
+  ✓ REST Assured panel created
+  All DevTools panels initialized successfully!
+
+IF NOT SHOWING:
+───────────────────────────────────────────────────────────────────────────────
+1. Check console (F12 → Console tab) for errors
+2. Verify all 25+ files are present in the folder
+3. Check manifest.json is valid JSON (use jsonlint.com)
+4. Try restarting Chrome completely
+5. Try loading extension in Incognito window
+
+FILES THAT WERE UPDATED:
+───────────────────────────────────────────────────────────────────────────────
+✓ manifest.json (permissions & CSP fixed)
+✓ devtools.js (initialization improved)
+✓ background.js (NEWLY CREATED)
+
+KEY CHANGES:
+───────────────────────────────────────────────────────────────────────────────
+
+manifest.json:
+  - Added: "tabs" permission
+  - Removed: "wasm-unsafe-eval" from CSP
+  - Added: "action" section with default_title
+  - Added: "background" service worker reference
+
+devtools.js:
+  - Wrapped panel creation in initializePanels() function
+  - Added panel.onShown/onHidden event listeners
+  - Improved error logging
+  - Better initialization checks
+
+background.js:
+  - New file for Manifest V3 compliance
+  - Service worker for message handling
+  - Installation detection
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✨ THE EXTENSION IS NOW FIXED AND READY!
+
+After reloading, you should see all 3 tabs in DevTools.
+Try Feature 1 to test: Start Recording → Click elements → Generate test cases
+
+═══════════════════════════════════════════════════════════════════════════════

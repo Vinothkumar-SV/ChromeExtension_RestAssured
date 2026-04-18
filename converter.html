@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Code Converter</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div id="app">
+    <h2>🔄 Test Code Converter</h2>
+    
+    <div class="section">
+      <h3>Select Framework</h3>
+      <div class="radio-group">
+        <label>
+          <input type="radio" name="framework" value="selenium-java" checked> 
+          Selenium with Java
+        </label>
+        <label>
+          <input type="radio" name="framework" value="playwright-ts"> 
+          Playwright with TypeScript
+        </label>
+        <label>
+          <input type="radio" name="framework" value="plain"> 
+          Plain JavaScript
+        </label>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Input</h3>
+      <textarea id="inputCode" placeholder="Paste your test case steps here or upload CSV..." rows="8"></textarea>
+      <button id="uploadCSV" class="btn btn-primary">Upload CSV</button>
+    </div>
+
+    <div class="section">
+      <h3>Element Locators</h3>
+      <div class="locator-form">
+        <input type="text" id="elementName" placeholder="Element name (e.g., loginButton)">
+        <select id="locatorType">
+          <option value="css">CSS Selector</option>
+          <option value="xpath">XPath</option>
+          <option value="id">ID</option>
+          <option value="name">Name</option>
+          <option value="class">Class</option>
+        </select>
+        <input type="text" id="locatorValue" placeholder="Locator value">
+        <button id="addLocator" class="btn btn-small">Add Locator</button>
+      </div>
+      <div id="locatorsList" class="locators-list"></div>
+    </div>
+
+    <div class="section">
+      <h3>Code Generation</h3>
+      <button id="convertCode" class="btn btn-success">Generate Code</button>
+      <button id="copyCode" class="btn btn-info" disabled>Copy Code</button>
+      <button id="downloadCode" class="btn btn-warning" disabled>Download File</button>
+    </div>
+
+    <div class="section">
+      <h3>Generated Code</h3>
+      <pre id="codeOutput" class="code-output"><p style="color: #999;">Generated code will appear here...</p></pre>
+    </div>
+
+  </div>
+  <script src="utils.js"></script>
+  <script src="converter.js"></script>
+</body>
+</html>

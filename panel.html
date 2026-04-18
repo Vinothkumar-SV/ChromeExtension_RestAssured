@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Auto Test Case Generator</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div id="app">
+    <h2>🤖 Auto Test Case Generator</h2>
+    
+    <div class="section">
+      <h3>Record Elements (360° Coverage)</h3>
+      <button id="startRecord" class="btn btn-primary">Start Recording</button>
+      <button id="stopRecord" class="btn btn-secondary" disabled>Stop Recording</button>
+      <button id="clearRecord" class="btn btn-danger">Clear All</button>
+    </div>
+
+    <div class="section">
+      <h3>Test Scenarios</h3>
+      <label>
+        <input type="checkbox" id="positiveCases" checked> Positive Test Cases
+      </label>
+      <label>
+        <input type="checkbox" id="negativeCases" checked> Negative Test Cases
+      </label>
+      <label>
+        <input type="checkbox" id="edgeCases" checked> Edge Cases
+      </label>
+      <label>
+        <input type="checkbox" id="boundaryTests" checked> Boundary Tests
+      </label>
+    </div>
+
+    <div class="section">
+      <h3>Recorded Elements</h3>
+      <div id="elementsList" class="elements-list">
+        <p style="color: #999;">No elements recorded yet. Click "Start Recording" and interact with page.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Generate Test Cases</h3>
+      <button id="generateTests" class="btn btn-success">Generate Test Cases</button>
+      <button id="downloadCSV" class="btn btn-info" disabled>Download CSV</button>
+    </div>
+
+    <div class="section">
+      <h3>Test Cases Preview</h3>
+      <div id="testCasesPreview" class="preview">
+        <p style="color: #999;">Generated test cases will appear here...</p>
+      </div>
+    </div>
+
+  </div>
+  <script src="utils.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
