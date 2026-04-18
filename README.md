@@ -1,303 +1,375 @@
-# QA Automation Suite Chrome Extension
+# 🚀 ChromeExtension_RestAssured
 
-A comprehensive Chrome DevTools extension for automated QA testing with three powerful features:
+<div align="center">
 
-## 🎯 Features
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:000428,50:004e92,100:000428&height=260&section=header&text=ChromeExtension_RestAssured&fontSize=40&fontColor=ffffff&animation=twinkling&fontAlignY=38&desc=All-in-One%20QA%20Automation%20Chrome%20Extension&descAlignY=62&descSize=18" width="100%"/>
 
-### 1. **Auto Test Case Generator** 🤖
-- **Record Elements**: Record 360° coverage of page elements
-- **Auto-Generate Test Cases**: Creates positive, negative, edge cases, and boundary tests
-- **CSV Export**: Download all test cases as CSV for easy integration with test management tools
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=2200&pause=700&color=00F5FF&center=true&vCenter=true&repeat=true&width=980&height=55&lines=🤖+Auto+Generate+Test+Cases;⚡+Convert+to+Selenium+%7C+Playwright;🔗+Swagger+to+REST+Assured+Code;🚀+Built+to+Impress+HR+%26+CEO;💎+Premium+QA+Automation+Tool" />
 
-**How it works:**
-1. Navigate to any website
-2. Open Chrome DevTools (F12)
-3. Go to "Auto Test Gen" tab
-4. Click "Start Recording"
-5. Interact with page elements (they'll be highlighted)
-6. Click "Stop Recording"
-7. Select test scenario types (Positive, Negative, Edge, Boundary)
-8. Click "Generate Test Cases"
-9. Download as CSV
+<br>
 
-### 2. **Code Converter** 🔄
-Convert your test cases into production-ready code in:
-- **Selenium with Java**
-- **Playwright with TypeScript**
-- **Plain JavaScript**
+<img src="https://img.shields.io/badge/Chrome-Extension-success?style=for-the-badge&logo=googlechrome"/>
+<img src="https://img.shields.io/badge/Selenium-Java-green?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Playwright-TypeScript-blue?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/REST_Assured-API-orange?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Version-1.0.0-purple?style=for-the-badge"/>
 
-**How it works:**
-1. Open "Code Converter" tab
-2. Add element locators (CSS, XPath, ID, Name, Class)
-3. Select target framework
-4. Click "Generate Code"
-5. Copy or download the generated code
-
-**Supported Frameworks:**
-- Selenium WebDriver (Java)
-- Playwright (TypeScript)
-- Vanilla JavaScript
-
-### 3. **REST Assured Code Generator** 🔗
-Auto-generate REST API test code from Swagger/OpenAPI specifications.
-
-**How it works:**
-1. Open "REST Assured" tab
-2. Upload your Swagger/OpenAPI JSON file
-3. Select endpoints from your API
-4. Configure test scenarios:
-   - Positive Tests (200, 201, 204)
-   - Negative Tests (4xx, 5xx errors)
-   - Validation Tests
-   - Performance Tests
-5. Click "Generate REST Assured Code"
-6. Download the generated Java test class
-
-## 📋 Requirements
-
-### For Development
-- Chrome/Chromium browser (v90+)
-- VS Code or any text editor
-- Java 11+ (for REST Assured tests)
-- Node.js 14+ (for Playwright tests)
-
-### For Generated Code
-**Selenium Java:**
-- Java 11+
-- Maven or Gradle
-- Selenium WebDriver 4.0+
-- JUnit 5
-
-**Playwright TypeScript:**
-- Node.js 14+
-- npm or yarn
-- Playwright
-- Jest or Mocha
-
-**REST Assured:**
-- Java 11+
-- Maven
-- REST Assured library
-- JUnit 5
-
-## 🚀 Installation
-
-### Method 1: Load from Source (Development)
-1. Clone/Download this repository
-2. Open Chrome and navigate to `chrome://extensions/`
-3. Enable "Developer mode" (top right)
-4. Click "Load unpacked"
-5. Select the `locator-devtools` folder
-6. Extension will appear in Chrome DevTools
-
-### Method 2: Package as CRX (Distribution)
-```bash
-# In Chrome:
-1. Go to chrome://extensions/
-2. Select "Pack extension"
-3. Choose the source directory
-4. Generate .crx file
-```
-
-## 📁 Project Structure
-
-```
-locator-devtools/
-├── manifest.json           # Extension configuration
-├── devtools.html          # DevTools page
-├── devtools.js            # Panel creation
-├── panel.html             # Auto Test Gen UI
-├── panel.js               # Auto Test Gen logic
-├── converter.html         # Code Converter UI
-├── converter.js           # Code Converter logic
-├── rest-assured.html      # REST Assured UI
-├── rest-assured.js        # REST Assured logic
-├── utils.js               # Shared utilities
-├── pannel.css             # Styling
-├── icons/
-│   └── icon128.png        # Extension icon
-└── README.md              # This file
-```
-
-## 🔧 Configuration
-
-### Adding New Frameworks
-
-To add a new framework converter, edit `converter.js`:
-
-```javascript
-// Add new case in generateCode()
-if (framework === 'my-framework') {
-    code = generateMyFramework();
-}
-
-// Create generation function
-function generateMyFramework() {
-    // Generate code here
-    return code;
-}
-```
-
-### Customizing Test Case Templates
-
-Edit `utils.js`:
-
-```javascript
-function generateTestCaseTemplate(element, type = 'positive') {
-    // Customize test case structure
-    return {
-        // ... properties
-    };
-}
-```
-
-## 📊 Example Usage
-
-### Example 1: Generate Selenium Tests
-```
-1. Start Recording on login page
-2. Click username field, password field, login button
-3. Stop Recording
-4. Select "Selenium with Java" framework
-5. Add locators:
-   - usernameField: By.id("username")
-   - passwordField: By.id("password")
-   - loginButton: By.css("button.login")
-6. Generate Code
-7. Download TestCase.java
-```
-
-### Example 2: REST API Testing
-```
-1. Upload your API's Swagger JSON
-2. Select GET /users endpoint
-3. Check "Positive Tests" and "Validation Tests"
-4. Set Base URL: https://api.example.com
-5. Generate REST Assured Code
-6. Download APITestSuite.java
-7. Add to your Maven project and run with JUnit
-```
-
-### Example 3: Playwright Tests
-```
-1. Record elements from a form
-2. Select "Playwright with TypeScript"
-3. Add element locators
-4. Generate Code
-5. Download test file
-6. Run: npx playwright test test.spec.ts
-```
-
-## 🧪 Testing Generated Code
-
-### Running Selenium Tests
-```bash
-# Assuming Maven project
-mvn clean test
-```
-
-### Running Playwright Tests
-```bash
-# Install dependencies
-npm install
-
-# Run tests
-npx playwright test
-```
-
-### Running REST Assured Tests
-```bash
-# Add to pom.xml:
-<dependency>
-    <groupId>io.rest-assured</groupId>
-    <artifactId>rest-assured</artifactId>
-    <version>5.3.1</version>
-</dependency>
-
-# Run tests
-mvn test -Dtest=APITestSuite
-```
-
-## 📝 Tips & Tricks
-
-### Best Practices
-1. **Record in Logical Order**: Record elements in the order they interact
-2. **Use Meaningful Names**: Give locators descriptive names
-3. **Test Type Selection**: Always include negative tests for robustness
-4. **Validate Swagger Docs**: Ensure Swagger is valid JSON
-5. **Review Generated Code**: Always review before production use
-
-### Performance Tips
-1. Disable recording when not in use (saves memory)
-2. Clear old recordings regularly
-3. Use CSS selectors when possible (faster than XPath)
-4. Batch API tests to reduce overhead
-
-### Troubleshooting
-
-**Issue**: Recording not working
-- **Solution**: Ensure DevTools is active, page is fully loaded
-
-**Issue**: Locators not found
-- **Solution**: Check CSS/XPath syntax, use browser inspector to verify
-
-**Issue**: Generated code has errors
-- **Solution**: Verify element locators, check framework dependencies
-
-**Issue**: REST Assured tests fail
-- **Solution**: Validate API URL, check API authentication, verify Swagger spec
-
-## 🤝 Contributing
-
-Want to improve this extension? Here's how:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 🐛 Known Issues & Limitations
-
-- Record mode works best with modern JavaScript frameworks
-- XPath generation may be slow for deeply nested elements
-- REST Assured generation requires valid Swagger 3.0/OpenAPI specs
-- Performance tests require stable network conditions
-
-## 📦 Dependencies
-
-All dependencies are embedded in the extension - no external downloads needed!
-
-## 📜 License
-
-MIT License - Feel free to use and modify
-
-## 🎓 Learning Resources
-
-- [Chrome DevTools Extension Docs](https://developer.chrome.com/docs/extensions/)
-- [Selenium Documentation](https://selenium.dev/documentation/)
-- [Playwright Documentation](https://playwright.dev/)
-- [REST Assured Guide](https://rest-assured.io/)
-- [Swagger/OpenAPI Specification](https://swagger.io/)
-
-## 💬 Support
-
-For issues, questions, or suggestions:
-1. Check the troubleshooting section
-2. Review generated code structure
-3. Verify your framework versions match requirements
-4. Test with a simple example first
-
-## 🔐 Security & Privacy
-
-- No data sent to external servers
-- All processing happens locally
-- No user tracking
-- No cookies or analytics
-- Safe to use on any website
+</div>
 
 ---
 
-**Version**: 1.0.0  
-**Last Updated**: 2025  
-**Compatibility**: Chrome 90+, Chromium-based browsers
+## 🌟 Executive Overview
+
+**ChromeExtension_RestAssured** is a comprehensive **Chrome DevTools Extension** for modern QA teams that combines UI automation, code generation, and API automation into one smart productivity platform.
+
+🎯 Ideal for:
+
+✅ QA Engineers
+✅ Automation Testers
+✅ API Engineers
+✅ Product Teams
+✅ HR / CEOs reviewing innovation projects
+
+---
+
+## 🎬 Smart Product Workflow
+
+<div align="center">
+
+<img src="https://media.giphy.com/media/3orieUe6ejxSFxYCXe/giphy.gif" width="760"/>
+
+</div>
+
+```text id="m3q8zs"
+Open Website
+     ↓
+Record Elements
+     ↓
+Generate Test Cases
+     ↓
+Convert into Automation Code
+     ↓
+Run Faster Releases
+```
+
+---
+
+# 🎯 Core Features
+
+---
+
+## 🤖 1. Auto Test Case Generator
+
+<div align="center">
+
+<img src="https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif" width="720"/>
+
+</div>
+
+✅ Record page elements with 360° coverage
+✅ Generate Positive / Negative / Boundary tests
+✅ Export CSV test cases
+✅ Useful for manual + automation teams
+
+### How It Works
+
+1️⃣ Navigate to any website
+2️⃣ Open DevTools (F12)
+3️⃣ Open **Auto Test Gen** tab
+4️⃣ Click Start Recording
+5️⃣ Interact with page elements
+6️⃣ Click Stop Recording
+7️⃣ Generate cases
+8️⃣ Download CSV
+
+---
+
+## 🔄 2. Code Converter
+
+<div align="center">
+
+<img src="https://media.giphy.com/media/xUPGcguWZHRC2HyBRS/giphy.gif" width="720"/>
+
+</div>
+
+Convert locators into production-ready code:
+
+✅ Selenium with Java
+✅ Playwright with TypeScript
+✅ Plain JavaScript
+
+### How It Works
+
+```text id="k9x4qp"
+Add Locators
+     ↓
+Choose Framework
+     ↓
+Generate Code
+     ↓
+Copy / Download
+```
+
+---
+
+## 🔗 3. REST Assured Code Generator
+
+<div align="center">
+
+<img src="https://media.giphy.com/media/26AHONQ79FdWZhAI0/giphy.gif" width="720"/>
+
+</div>
+
+Auto-generate API automation code from Swagger/OpenAPI.
+
+### Supports:
+
+✅ Positive Tests (200/201/204)
+✅ Negative Tests (4xx/5xx)
+✅ Validation Tests
+✅ Performance Scenarios
+
+### How It Works
+
+1️⃣ Open REST Assured tab
+2️⃣ Upload Swagger JSON
+3️⃣ Select endpoints
+4️⃣ Choose scenarios
+5️⃣ Generate Java class
+6️⃣ Download test suite
+
+---
+
+# 📋 Requirements
+
+## For Development
+
+✅ Chrome / Chromium (90+)
+✅ VS Code / Editor
+✅ Java 11+
+✅ Node.js 14+
+
+## For Generated Code
+
+### Selenium Java
+
+✅ Java 11+
+✅ Maven / Gradle
+✅ Selenium 4+
+✅ JUnit 5
+
+### Playwright
+
+✅ Node.js
+✅ npm / yarn
+✅ Playwright
+✅ Jest / Mocha
+
+### REST Assured
+
+✅ Java 11+
+✅ Maven
+✅ REST Assured
+✅ JUnit 5
+
+---
+
+# 🛠️ Tech Stack
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=js,java,html,css,git,github,vscode"/>
+
+<br><br>
+
+<img src="https://img.shields.io/badge/Automation-Enabled-success?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Productivity-Boosted-blue?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Enterprise-Ready-purple?style=for-the-badge"/>
+
+</div>
+
+---
+
+# 📁 Project Structure
+
+```text id="n7u2pv"
+locator-devtools/
+├── manifest.json
+├── devtools.html
+├── devtools.js
+├── panel.html
+├── panel.js
+├── converter.html
+├── converter.js
+├── rest-assured.html
+├── rest-assured.js
+├── utils.js
+├── pannel.css
+├── icons/
+│   └── icon128.png
+└── README.md
+```
+
+---
+
+# 🚀 Installation
+
+## Method 1: Load Unpacked
+
+```text id="q2f9wj"
+Chrome → chrome://extensions/
+Enable Developer Mode
+Load Unpacked
+Select locator-devtools folder
+```
+
+## Method 2: Package CRX
+
+```text id="s8p4xe"
+chrome://extensions/
+Pack Extension
+Generate .crx file
+```
+
+---
+
+# 📊 Example Usage
+
+## Example 1: Selenium
+
+```text id="u5m1ct"
+Record Login Page
+Generate Java Selenium Code
+Download TestCase.java
+```
+
+## Example 2: REST Assured
+
+```text id="t1v6za"
+Upload Swagger JSON
+Select GET /users
+Generate APITestSuite.java
+Run in Maven
+```
+
+## Example 3: Playwright
+
+```text id="r6d8ny"
+Record Form Elements
+Generate TS Code
+Run npx playwright test
+```
+
+---
+
+# 🧪 Testing Generated Code
+
+## Selenium
+
+```bash id="z4h1os"
+mvn clean test
+```
+
+## Playwright
+
+```bash id="x7m3ve"
+npm install
+npx playwright test
+```
+
+## REST Assured
+
+```bash id="w9p6kr"
+mvn test -Dtest=APITestSuite
+```
+
+---
+
+# 📝 Tips & Tricks
+
+✅ Record in logical order
+✅ Use meaningful locator names
+✅ Include negative tests
+✅ Validate Swagger JSON
+✅ Review generated code before production
+
+---
+
+# 🐛 Troubleshooting
+
+| Issue                 | Solution               |
+| --------------------- | ---------------------- |
+| Recording not working | Ensure DevTools active |
+| Locator issue         | Verify CSS/XPath       |
+| Code error            | Check dependencies     |
+| REST failure          | Validate API URL/Auth  |
+
+---
+
+# 💼 Why HR & CEO Will Love This
+
+💎 Solves real QA productivity problem
+💎 Reduces manual effort
+💎 Faster releases
+💎 Demonstrates product mindset
+💎 Full-stack automation capability
+💎 Strong portfolio project
+
+---
+
+# 📦 Dependencies
+
+All dependencies are embedded in extension. No external downloads required.
+
+---
+
+# 📜 License
+
+MIT License
+
+---
+
+# 🔐 Security & Privacy
+
+✅ No external data transfer
+✅ All processing local
+✅ No tracking
+✅ No cookies
+✅ Safe on websites
+
+---
+
+# 👨‍💻 Author
+
+<div align="center">
+
+<img src="https://media.giphy.com/media/fwbZnTftCXVocKzfxR/giphy.gif" width="90"/>
+
+**Vinothkumar**
+Automation Engineer | Product Builder | QA Innovator
+
+</div>
+
+---
+
+# 🤝 Support
+
+<div align="center">
+
+⭐ If you like this project, give it a star ⭐
+
+<a href="https://github.com/Vinothkumar-SV/ChromeExtension_RestAssured">
+<img src="https://img.shields.io/badge/View_Project-GitHub-black?style=for-the-badge&logo=github"/>
+</a>
+
+</div>
+
+---
+
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:000428,50:004e92,100:000428&height=140&section=footer"/>
+
+### 🚀 Built for QA Excellence | Crafted by Vinothkumar
+
+</div>
